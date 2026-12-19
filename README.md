@@ -1,6 +1,6 @@
 # Apex Learn Java
 
-Live: https://apexwarriors.github.io/apex-learn-java
+Live: https://kollurisn.github.io/apex-learn-java
 
 Short lessons that teach Java for FTC from scratch, made by Apex Warriors (Team 30451) for our own team.
 Students study at home on a phone, iPad or laptop and bring their questions to the next meeting.
