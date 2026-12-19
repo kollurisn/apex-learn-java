@@ -186,4 +186,9 @@ const judge = [
     a: 'On the Control Hub, the computer on the robot. We write the code in Android Studio on a laptop and deploy it to the Control Hub. The Driver Hub only picks the OpMode and starts and stops it.' }
 ];
 
-export default { Read, Try, tryTitle: 'Program a robot on a grid', quiz, keywords, mistakes, remember, practice, robot, mission, judge };
+const online = [
+  { site: 'FTCSim: free FTC robot simulator', url: 'https://ftcsim.org/',
+    task: 'Press Play Now and start the FTC Intro course. Follow the guided tour until your robot drives on the field. Notice that it does exactly what the program says, nothing more.' }
+];
+
+export default { Read, Try, tryTitle: 'Program a robot on a grid', quiz, keywords, mistakes, remember, practice, robot, mission, judge, online };

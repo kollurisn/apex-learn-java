@@ -172,4 +172,11 @@ const judge = [
     a: 'A variable is a named box that holds a value, like motor power or how many game pieces we carry. Because it has a name, the code explains itself, and when we tune the robot we change the number in one place instead of hunting through the program.' }
 ];
 
-export default { Read, Try, tryTitle: 'Sort the values, then watch the boxes', quiz, keywords, mistakes, remember, practice, robot, mission, judge };
+const online = [
+  { site: 'CSAwesome: free interactive Java book', url: 'https://runestone.academy/ns/books/published/csawesome2/csawesome2.html',
+    task: 'Open Unit 1, section 1.2 (Variables and Data Types). Run the code examples, then do the mixed-up code and multiple-choice problems at the end of the section.' },
+  { site: 'Codecademy: Intro to Java (free course)', url: 'https://www.codecademy.com/learn/java-introduction',
+    task: 'Do the Variables lesson. Make an int, a double and a boolean, and print each one.' }
+];
+
+export default { Read, Try, tryTitle: 'Sort the values, then watch the boxes', quiz, keywords, mistakes, remember, practice, robot, mission, judge, online };

@@ -128,4 +128,11 @@ const judge = [
     a: 'We write comments that explain WHY, not just what, for example why a servo position was chosen. We use clear names, and we turn off test code with // instead of deleting it, so we can switch it back on later.' }
 ];
 
-export default { Read, Try, tryTitle: 'Find the comments', quiz, keywords, mistakes, remember, practice, robot, mission, judge };
+const online = [
+  { site: 'CSAwesome: free interactive Java book', url: 'https://runestone.academy/ns/books/published/csawesome2/csawesome2.html',
+    task: 'Open Unit 1, section 1.8 (Documentation with Comments). Read the part about comments and do its practice questions.' },
+  { site: 'Codecademy: Intro to Java (free course)', url: 'https://www.codecademy.com/learn/java-introduction',
+    task: 'In the Hello World lesson, find the exercise about comments. Add a // comment and a /* */ comment to your program and run it: the output should not change.' }
+];
+
+export default { Read, Try, tryTitle: 'Find the comments', quiz, keywords, mistakes, remember, practice, robot, mission, judge, online };

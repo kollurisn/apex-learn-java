@@ -14,10 +14,11 @@ const remember = [ '...', ... ];                  // "Remember" box (3 short poi
 function Try({ onDone }) { ... } // step 2: the activity. Call onDone() when the student finishes it.
 const practice = [ ... ];        // step 3: 4 or 5 exercises (see below)
 const robot = [ '...', ... ];    // step 3: things to try on a real robot at a meeting
+const online = [ { site, url, task }, ... ];  // step 3: free websites, each with ONE exact task
 const quiz = [ ... ];            // step 4: exactly 5 questions
 const mission = { title: '...', text: '...' };   // shown at the top of the lesson
 const judge = [ { q: 'judge question', a: 'a strong answer' } ];  // step 5: Explain it like a judge
-export default { Read, Try, tryTitle: 'Name of the activity', quiz, keywords, mistakes, remember, practice, robot, mission, judge };
+export default { Read, Try, tryTitle: 'Name of the activity', quiz, keywords, mistakes, remember, practice, robot, mission, judge, online };
 ```
 
 Step 5 shows the judge questions, then the same "Still have a question?" box for every lesson.

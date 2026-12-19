@@ -93,7 +93,7 @@ export default function LessonScreen({ n }) {
   const ready = LESSONS.filter((l) => l.load);
   const idx = ready.findIndex((l) => l.n === n);
   const nextLesson = ready[idx + 1];
-  const { Read, Try, quiz, tryTitle, keywords, mistakes, remember, practice, robot, mission, judge } = mod;
+  const { Read, Try, quiz, tryTitle, keywords, mistakes, remember, practice, robot, mission, judge, online } = mod;
 
   const goStep = (k) => {
     if (k > step && step === 0) mark(n, 'read');
@@ -152,7 +152,7 @@ export default function LessonScreen({ n }) {
         {step === 2 && (
           <>
             <h2 className="font-display font-bold text-xl mb-2">Practice</h2>
-            <Practice exercises={practice} robot={robot} onDone={() => mark(n, 'practiced')} />
+            <Practice exercises={practice} robot={robot} online={online} onDone={() => mark(n, 'practiced')} />
           </>
         )}
         {step === 3 && <Quiz key={quizKey} questions={quiz} onFinish={(score) => recordQuiz(n, score)} />}

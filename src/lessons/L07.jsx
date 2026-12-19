@@ -165,4 +165,9 @@ const judge = [
     a: 'Every time loop() runs, the code reads the gamepad. Sticks give numbers from -1 to 1 and buttons give true or false. We turn those into motor powers. Pushing a stick up gives -1, so we flip the sign to drive forward. We can also scale the numbers, like half power for careful moves.' }
 ];
 
-export default { Read, Try, tryTitle: 'Drive with a gamepad', quiz, keywords, mistakes, remember, practice, robot, mission, judge };
+const online = [
+  { site: 'FTCSim: free FTC robot simulator', url: 'https://ftcsim.org/',
+    task: 'Open the FTC Movement course and drive the robot. If the program reads gamepad1 left stick Y, check whether there is a minus sign in front of it. Now you know why!' }
+];
+
+export default { Read, Try, tryTitle: 'Drive with a gamepad', quiz, keywords, mistakes, remember, practice, robot, mission, judge, online };

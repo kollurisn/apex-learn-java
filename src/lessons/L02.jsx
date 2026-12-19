@@ -148,4 +148,11 @@ const judge = [
     a: 'We use telemetry. The code sends values like motor power or sensor readings to the Driver Hub screen, so we can see what the robot sees and find problems quickly.' }
 ];
 
-export default { Read, Try, tryTitle: 'Press INIT, START and STOP', quiz, keywords, mistakes, remember, practice, robot, mission, judge };
+const online = [
+  { site: 'FTCSim: free FTC robot simulator', url: 'https://ftcsim.org/',
+    task: 'In the FTC Intro course, look at a full program. Find the part that runs once before START and the part that repeats while the OpMode is running. These match init() and loop() from this lesson.' },
+  { site: 'Codecademy: Intro to Java (free course)', url: 'https://www.codecademy.com/learn/java-introduction',
+    task: 'Sign up with your email and do the first lesson (Hello World). Write your first program that prints a message, just like telemetry shows a message on the Driver Hub.' }
+];
+
+export default { Read, Try, tryTitle: 'Press INIT, START and STOP', quiz, keywords, mistakes, remember, practice, robot, mission, judge, online };

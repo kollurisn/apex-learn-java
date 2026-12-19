@@ -3,8 +3,9 @@
 //
 // exercises: [{ kind: 'predict' | 'fix' | 'write' | 'think', prompt, code?, hint?, answer, answerCode? }]
 // robot:     ['things to try on a real robot at a meeting', ...]
+// online:    [{ site, url, task }]  free websites with one exact task each (needs internet)
 import React, { useState } from 'react';
-import { Lightbulb, Eye, Bot } from 'lucide-react';
+import { Lightbulb, Eye, Bot, Globe, ExternalLink } from 'lucide-react';
 import { Button } from './ui.jsx';
 import CodeBlock from './CodeBlock.jsx';
 
@@ -46,7 +47,7 @@ function Exercise({ ex, n, onReveal }) {
   );
 }
 
-export default function Practice({ exercises = [], robot = [], onDone }) {
+export default function Practice({ exercises = [], robot = [], online = [], onDone }) {
   const [seen, setSeen] = useState(new Set());
   const reveal = (i) => {
     const s = new Set(seen); s.add(i); setSeen(s);
@@ -58,6 +59,20 @@ export default function Practice({ exercises = [], robot = [], onDone }) {
       <ol className="space-y-3">
         {exercises.map((ex, i) => <Exercise key={i} ex={ex} n={i + 1} onReveal={() => reveal(i)} />)}
       </ol>
+      {online.length > 0 && (
+        <div className="mt-5 rounded-xl border-2 border-blue/40 bg-blue/5 p-4">
+          <div className="flex items-center gap-2 font-display font-bold text-lg mb-1"><Globe className="w-5 h-5 text-blue" /> Practice online</div>
+          <p className="text-sm text-steel mb-3">Free websites (internet needed; some ask you to sign in with your email to save your work). Do the exact task below each link.</p>
+          <ul className="space-y-3">
+            {online.map((o, i) => (
+              <li key={i} className="bg-paper rounded-lg border border-mist p-3">
+                <a href={o.url} target="_blank" rel="noopener" className="flex items-center gap-2 font-semibold text-blue"><ExternalLink className="w-4 h-4" /> {o.site}</a>
+                <p className="text-[15px] mt-1 leading-snug"><b>Your task: </b>{o.task}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {robot.length > 0 && (
         <div className="mt-5 rounded-xl bg-ink text-white p-4">
           <div className="flex items-center gap-2 font-display font-bold text-lg mb-2"><Bot className="w-5 h-5" /> At the next meeting: try it on a real robot</div>
