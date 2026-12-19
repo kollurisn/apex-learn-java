@@ -17,12 +17,16 @@ Every lesson takes about 15 minutes and has 4 steps:
 | 3. Check | A 5-question quiz. Every answer shows "why". 4 out of 5 finishes the lesson |
 | 4. Ask | Write a question; it is saved for the next meeting |
 
+## Levels and badges
+
+Students move up 5 levels (Rookie, Driver, Builder, Engineer, Expert) as they finish lessons, and earn a badge for every lesson plus special badges (first question, perfect quiz, practice, explaining out loud).
+
 ## Progress and the mentor page
 
 - Progress is saved only on the student's device (no accounts, works offline).
 - In **My progress** the student shows a QR code. A mentor scans it with a phone camera; the app opens the
-  **mentor page** with the student's finished lessons, scores and open questions. The mentor can save each
-  student to a list on their own device.
+  **mentor page** with the student's level, badges, finished lessons, scores and open questions. The mentor can save each
+  student to a team progress board on their own device.
 
 ## Lessons
 

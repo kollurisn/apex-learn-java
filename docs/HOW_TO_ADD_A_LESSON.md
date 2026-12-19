@@ -15,10 +15,13 @@ function Try({ onDone }) { ... } // step 2: the activity. Call onDone() when the
 const practice = [ ... ];        // step 3: 4 or 5 exercises (see below)
 const robot = [ '...', ... ];    // step 3: things to try on a real robot at a meeting
 const quiz = [ ... ];            // step 4: exactly 5 questions
-export default { Read, Try, tryTitle: 'Name of the activity', quiz, keywords, mistakes, remember, practice, robot };
+const mission = { title: '...', text: '...' };   // shown at the top of the lesson
+const judge = [ { q: 'judge question', a: 'a strong answer' } ];  // step 5: Explain it like a judge
+export default { Read, Try, tryTitle: 'Name of the activity', quiz, keywords, mistakes, remember, practice, robot, mission, judge };
 ```
 
-Step 5 (Ask) is the same for every lesson, so there is nothing to write for it.
+Step 5 shows the judge questions, then the same "Still have a question?" box for every lesson.
+The lesson's badge (icon and name) is set in `src/lessons/index.js`.
 
 ## Practice exercises
 

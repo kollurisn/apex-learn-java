@@ -122,4 +122,10 @@ const robot = [
   'Find a line that is commented out. Ask a teammate why it was turned off.'
 ];
 
-export default { Read, Try, tryTitle: 'Find the comments', quiz, keywords, mistakes, remember, practice, robot };
+const mission = { title: 'Leave notes for your teammates', text: 'A line in the code is turned off and nobody remembers why. Learn how comments work, then find out what the robot really reads.' };
+const judge = [
+  { q: 'How do you make sure other team members can understand your code?',
+    a: 'We write comments that explain WHY, not just what, for example why a servo position was chosen. We use clear names, and we turn off test code with // instead of deleting it, so we can switch it back on later.' }
+];
+
+export default { Read, Try, tryTitle: 'Find the comments', quiz, keywords, mistakes, remember, practice, robot, mission, judge };

@@ -140,4 +140,12 @@ const robot = [
   'Add a third telemetry line with your team number, deploy again, and check that it shows up.'
 ];
 
-export default { Read, Try, tryTitle: 'Press INIT, START and STOP', quiz, keywords, mistakes, remember, practice, robot };
+const mission = { title: 'Make the robot talk', text: 'Get your first OpMode to say hello on the Driver Hub screen, and find out exactly WHEN each part of the code runs.' };
+const judge = [
+  { q: 'How does a TeleOp program work?',
+    a: 'It has two main parts. init() runs once when we press INIT, to get things ready. loop() runs about 50 times a second after START: each time it reads the gamepads, sets the motors, and sends telemetry back to the Driver Hub.' },
+  { q: 'How do you know what the robot is "thinking" while it runs?',
+    a: 'We use telemetry. The code sends values like motor power or sensor readings to the Driver Hub screen, so we can see what the robot sees and find problems quickly.' }
+];
+
+export default { Read, Try, tryTitle: 'Press INIT, START and STOP', quiz, keywords, mistakes, remember, practice, robot, mission, judge };

@@ -9,6 +9,7 @@
 //   questions  [ { id, lesson, text, time, answered } , ... ]
 // ============================================================================
 import { useSyncExternalStore } from 'react';
+import { earnedIds } from './badges.js';
 
 const KEY = 'apex_learn_java_v1';
 export const PASS = 4;   // quiz score (out of 5) needed to finish a lesson
@@ -65,7 +66,7 @@ export function progressSummary(p = state) {
   const best = {};
   Object.keys(p.lessons).forEach((n) => { if (p.lessons[n].best != null) best[n] = p.lessons[n].best; });
   const open = p.questions.filter((q) => !q.answered).slice(-8).map((q) => [q.lesson, q.text.slice(0, 140)]);
-  return { v: 1, name: p.name || 'Student', d: done, s: best, q: open, t: new Date().toISOString().slice(0, 10) };
+  return { v: 1, name: p.name || 'Student', d: done, s: best, q: open, b: earnedIds(p), t: new Date().toISOString().slice(0, 10) };
 }
 const toB64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const fromB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)));

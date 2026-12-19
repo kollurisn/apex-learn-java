@@ -159,4 +159,10 @@ const robot = [
   'Ask your drivers which controls are on gamepad1 and which are on gamepad2.'
 ];
 
-export default { Read, Try, tryTitle: 'Drive with a gamepad', quiz, keywords, mistakes, remember, practice, robot };
+const mission = { title: 'Hand the robot to the drivers', text: 'When the driver pushes the stick forward, the robot must drive forward, not backward! Find out how the gamepad talks to the code.' };
+const judge = [
+  { q: 'How do the drivers\' controls turn into robot movement?',
+    a: 'Every time loop() runs, the code reads the gamepad. Sticks give numbers from -1 to 1 and buttons give true or false. We turn those into motor powers. Pushing a stick up gives -1, so we flip the sign to drive forward. We can also scale the numbers, like half power for careful moves.' }
+];
+
+export default { Read, Try, tryTitle: 'Drive with a gamepad', quiz, keywords, mistakes, remember, practice, robot, mission, judge };

@@ -5,6 +5,7 @@ import { Card, Button, Title } from '../components/ui.jsx';
 import { useProgress, setName } from '../lib/progress.js';
 import { LESSONS, PARTS } from '../lessons/index.js';
 import { go } from '../lib/nav.js';
+import { LevelCard, BadgeGrid } from '../components/LevelBadges.jsx';
 
 function NameCard() {
   const [v, setV] = useState('');
@@ -32,18 +33,21 @@ export default function HomeScreen() {
 
       <Card>
         <Title sub={`${doneCount} of ${LESSONS.length} lessons done`}>{p.name ? `Hi, ${p.name}!` : 'Your lessons'}</Title>
-        <div className="h-3 rounded-full bg-field overflow-hidden mb-4">
-          <div className="h-full bg-leaf rounded-full transition-all" style={{ width: `${(doneCount / LESSONS.length) * 100}%` }} />
-        </div>
+        <div className="mb-4"><LevelCard doneCount={doneCount} /></div>
         {next
           ? <Button variant="go" className="w-full text-lg" onClick={() => go(`lesson/${next.n}`)}>{doneCount ? 'Continue' : 'Start'}: Lesson {next.n}, {next.title} <ChevronRight className="w-5 h-5" /></Button>
           : <p className="text-[15px]">You finished every lesson that is ready. More are coming soon!</p>}
         <div className="grid grid-cols-5 gap-1 mt-4 text-center text-xs text-steel">
-          {[[BookOpen, 'Read'], [Hand, 'Try'], [PencilLine, 'Practice'], [ListChecks, 'Check'], [MessageCircleQuestion, 'Ask']].map(([Icon, t], k) => (
+          {[[BookOpen, 'Read'], [Hand, 'Try'], [PencilLine, 'Practice'], [ListChecks, 'Check'], [MessageCircleQuestion, 'Explain']].map(([Icon, t], k) => (
             <div key={t}><Icon className="w-6 h-6 mx-auto text-ink mb-1" />{k + 1}. {t}</div>
           ))}
         </div>
-        <p className="text-sm text-steel mt-2 text-center">Every lesson takes about 20 to 30 minutes. Stuck? Write your question in step 5 and bring it to your next meeting.</p>
+        <p className="text-sm text-steel mt-2 text-center">Every lesson takes about 20 to 30 minutes. Each lesson starts with a mission and ends with explaining it like a judge. Stuck? Save your question and bring it to your next meeting.</p>
+      </Card>
+
+      <Card>
+        <Title sub="Earned badges. See them all in My progress." right={<button onClick={() => go('progress')} className="text-sm text-blue font-semibold">All badges</button>}>My badges</Title>
+        <BadgeGrid p={p} onlyEarned />
       </Card>
 
       {PARTS.map((part) => (
@@ -61,7 +65,7 @@ export default function HomeScreen() {
                       {s.done ? <CheckCircle2 className="w-6 h-6" /> : l.n}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-display font-bold text-lg leading-tight">{l.title}</span>
+                      <span className="block font-display font-bold text-lg leading-tight">{l.title}{s.done && l.badge ? <span className="ml-1" title={l.badge.name}>{l.badge.icon}</span> : null}</span>
                       <span className="block text-sm text-steel">{l.about}</span>
                     </span>
                     {open

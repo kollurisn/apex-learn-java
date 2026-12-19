@@ -178,4 +178,12 @@ const robot = [
   'Ask a teammate to show you how code is deployed from Android Studio.'
 ];
 
-export default { Read, Try, tryTitle: 'Program a robot on a grid', quiz, keywords, mistakes, remember, practice, robot };
+const mission = { title: 'Program a delivery robot', text: 'Your robot has to reach a target square, but it only understands exact steps. Learn how robots follow programs, then write one that gets there without bumping into a wall.' };
+const judge = [
+  { q: 'What is the difference between Autonomous and TeleOp?',
+    a: 'In Autonomous, the first 30 seconds, the robot runs a program all by itself with no drivers. In TeleOp, the drivers control it with gamepads, and our code turns the stick and button inputs into motor and servo commands.' },
+  { q: 'Where does your code run?',
+    a: 'On the Control Hub, the computer on the robot. We write the code in Android Studio on a laptop and deploy it to the Control Hub. The Driver Hub only picks the OpMode and starts and stops it.' }
+];
+
+export default { Read, Try, tryTitle: 'Program a robot on a grid', quiz, keywords, mistakes, remember, practice, robot, mission, judge };

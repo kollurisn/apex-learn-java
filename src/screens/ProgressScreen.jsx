@@ -5,6 +5,7 @@ import { CheckCircle2, Trash2, Pencil } from 'lucide-react';
 import { Card, Title, Button, Note } from '../components/ui.jsx';
 import { useProgress, progressSummary, summaryLink, toggleAnswered, removeQuestion, setName, resetAll } from '../lib/progress.js';
 import { LESSONS, lessonByN } from '../lessons/index.js';
+import { LevelCard, BadgeGrid } from '../components/LevelBadges.jsx';
 
 function QRCard({ p }) {
   const [img, setImg] = useState('');
@@ -16,7 +17,7 @@ function QRCard({ p }) {
     <Card>
       <Title sub="At the meeting, your mentor scans this with a phone camera.">Show my mentor</Title>
       {img ? <img src={img} alt="QR code with my progress" className="mx-auto w-64 h-64" /> : <p className="text-sm text-steel">Making the QR code…</p>}
-      <p className="text-sm text-steel text-center mt-2">It shows your name, the lessons you finished, your quiz scores and your open questions.</p>
+      <p className="text-sm text-steel text-center mt-2">It shows your name, level, badges, the lessons you finished, your quiz scores and your open questions.</p>
     </Card>
   );
 }
@@ -47,6 +48,12 @@ export default function ProgressScreen() {
           <div className="bg-field rounded-lg p-2"><div className="font-display font-bold text-3xl">{scores.length ? (scores.reduce((a, l) => a + p.lessons[l.n].best, 0) / scores.length).toFixed(1) : '–'}</div><div className="text-xs text-steel">average best score (of 5)</div></div>
           <div className="bg-field rounded-lg p-2"><div className="font-display font-bold text-3xl">{openQs.length}</div><div className="text-xs text-steel">open questions</div></div>
         </div>
+      </Card>
+
+      <Card>
+        <Title sub="Faded badges show how to earn them.">Level and badges</Title>
+        <div className="mb-3"><LevelCard doneCount={done.length} /></div>
+        <BadgeGrid p={p} />
       </Card>
 
       <QRCard p={p} />

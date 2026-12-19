@@ -166,4 +166,10 @@ const robot = [
   'Find a variable that changes while the robot runs. Where in the code does it change?'
 ];
 
-export default { Read, Try, tryTitle: 'Sort the values, then watch the boxes', quiz, keywords, mistakes, remember, practice, robot };
+const mission = { title: 'Give the robot a memory', text: 'The robot needs to remember how many game pieces it carries and whether its arm is up. Build the "boxes" that hold that information and watch them change.' };
+const judge = [
+  { q: 'What is a variable, and why does it matter for your robot?',
+    a: 'A variable is a named box that holds a value, like motor power or how many game pieces we carry. Because it has a name, the code explains itself, and when we tune the robot we change the number in one place instead of hunting through the program.' }
+];
+
+export default { Read, Try, tryTitle: 'Sort the values, then watch the boxes', quiz, keywords, mistakes, remember, practice, robot, mission, judge };
