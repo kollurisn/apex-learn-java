@@ -11,11 +11,12 @@ function Read() {
         <li>Each <b>stick</b> gives two numbers from <b>-1 to 1</b>: <code>gamepad1.left_stick_x</code> (left and right) and <code>gamepad1.left_stick_y</code> (up and down). In the middle, both are 0.</li>
         <li><b>Buttons</b> like <code>gamepad1.a</code> are a <code>boolean</code>: <code>true</code> while pressed, <code>false</code> when not.</li>
         <li><b>Triggers</b> like <code>gamepad1.right_trigger</code> go from <b>0</b> (not pressed) to <b>1</b> (pressed all the way).</li>
+        <li>Other buttons work like <code>a</code>: <code>b</code>, <code>x</code>, <code>y</code>, <code>dpad_up</code>, <code>left_bumper</code> and more.</li>
       </ul>
       <p><b>The surprise:</b> pushing a stick <b>up</b> gives <b>-1</b>, not +1. Down gives +1. That is why robot code so often has a minus sign:</p>
       <CodeBlock code={`double power = -gamepad1.left_stick_y;   // up on the stick = drive forward
 motor.setPower(power);`} />
-      <p><code>gamepad1</code> is the first driver's gamepad. Our second driver uses <code>gamepad2</code>, which works the same way.</p>
+      <p><code>gamepad1</code> is the first driver's gamepad. The second driver uses <code>gamepad2</code>, which works the same way. Many teams let driver 1 drive and driver 2 run the arm, intake or shooter.</p>
       <Note>Without the minus sign, pushing up makes the robot drive backward. Try it in step 2!</Note>
     </div>
   );
@@ -86,7 +87,7 @@ function Try({ onDone }) {
       </div>
 
       <button onClick={() => setMinus(!minus)} aria-pressed={minus}
-        className={`w-full min-h-12 px-3 rounded-lg border font-semibold flex items-center justify-between mb-2 ${minus ? 'bg-ink text-white border-ink' : 'bg-pollen/20 border-pollen'}`}>
+        className={`w-full min-h-12 px-3 rounded-lg border font-semibold flex items-center justify-between mb-2 ${minus ? 'bg-ink text-white border-ink' : 'bg-gold/20 border-gold'}`}>
         <span>Minus sign is {minus ? 'ON' : 'OFF'}</span><span className="text-sm font-normal">tap to switch</span>
       </button>
       <CodeBlock code={`double power = ${minus ? '-' : ''}gamepad1.left_stick_y;   // power = ${f2(power)}
@@ -96,7 +97,7 @@ motor.setPower(power);`} />
         <div className="absolute inset-y-0 left-2 flex items-center text-xs text-steel">back</div>
         <div className="absolute inset-y-0 right-2 flex items-center text-xs text-steel">forward</div>
         <div className="absolute top-2 w-12 h-10 rounded-md bg-brand text-white text-xs font-bold flex items-center justify-center transition-all duration-100"
-          style={{ left: `calc(${(100 - pos) / 100} * (100% - 48px))` }}>30451</div>
+          style={{ left: `calc(${(100 - pos) / 100} * (100% - 48px))` }}>ROBOT</div>
       </div>
       <p className="text-[15px] min-h-12">
         {power > 0.05 ? 'The robot drives forward.' : power < -0.05 ? 'The robot drives BACKWARD.' : 'The robot is stopped.'}
@@ -119,4 +120,43 @@ const quiz = [
     why: 'Up is -1, so without a minus sign "up" means negative power, which is backward. The minus sign flips it.' }
 ];
 
-export default { Read, Try, tryTitle: 'Drive with a gamepad', quiz };
+const keywords = [
+  ['gamepad1 / gamepad2', 'the first and second driver\'s gamepads'],
+  ['left_stick_x', 'left and right on the left stick: -1 (left) to 1 (right)'],
+  ['left_stick_y', 'up and down on the left stick: -1 (UP) to 1 (down)'],
+  ['a, b, x, y', 'buttons: true while pressed'],
+  ['right_trigger', 'how far the trigger is pressed: 0 to 1']
+];
+const mistakes = [
+  'Forgetting the minus sign on the y stick, so "up" drives backward.',
+  'Trying to put a button (boolean) into a double: double x = gamepad1.a; does not build.',
+  'Using gamepad1 when the second driver should control that part (gamepad2).'
+];
+const remember = [
+  'Sticks: -1 to 1. Triggers: 0 to 1. Buttons: true or false.',
+  'Stick UP is -1, so write -gamepad1.left_stick_y to drive forward.',
+  'The robot reads the gamepad every time loop() runs.'
+];
+
+const practice = [
+  { kind: 'predict', prompt: 'The RIGHT stick is pushed all the way to the LEFT. What is gamepad1.right_stick_x?',
+    answer: '-1. For x, left is -1 and right is 1. (Only y is "upside down".)' },
+  { kind: 'predict', prompt: 'The left stick is pushed all the way UP. What is in power?', code: 'double power = -gamepad1.left_stick_y * 0.5;',
+    hint: 'First find left_stick_y, then the minus sign, then × 0.5.',
+    answer: '0.5. Stick up is -1; the minus makes it 1; times 0.5 gives 0.5. This is a common "slow mode" trick.' },
+  { kind: 'write', prompt: 'Write one line that makes a motor run BACKWARD as the LEFT trigger is pressed (more press = faster).',
+    hint: 'Triggers are 0 to 1. Backward means negative power.',
+    answer: 'Use the trigger value with a minus sign:', answerCode: 'motor.setPower(-gamepad1.left_trigger);' },
+  { kind: 'write', prompt: 'Write the telemetry lines that show both numbers of the left stick on the Driver Hub.',
+    answer: 'One line for each value:', answerCode: 'telemetry.addData("Left X", gamepad1.left_stick_x);\ntelemetry.addData("Left Y", gamepad1.left_stick_y);' },
+  { kind: 'fix', prompt: 'This line will not build. Why?', code: 'double shoot = gamepad1.a;',
+    hint: 'What type is a button?',
+    answer: 'gamepad1.a is a boolean (true/false), not a number. Use boolean shoot = gamepad1.a; instead.' }
+];
+const robot = [
+  'Make an OpMode that shows all four stick values and the A button in telemetry. Move each stick and write down the numbers you see.',
+  'Check with your own eyes: does pushing a stick UP really show a negative number?',
+  'Ask your drivers which controls are on gamepad1 and which are on gamepad2.'
+];
+
+export default { Read, Try, tryTitle: 'Drive with a gamepad', quiz, keywords, mistakes, remember, practice, robot };

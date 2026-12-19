@@ -27,13 +27,13 @@ export const LESSONS = [
   { n: 13, part: 'A', book: 5,  title: 'Classes and objects', about: 'Build a mechanism class' },
   { n: 14, part: 'B', book: 6,  title: 'The config file and hardwareMap', about: 'How code finds each motor and servo' },
   { n: 15, part: 'B', book: 7,  title: 'Motors', about: 'Power, direction, encoders' },
-  { n: 16, part: 'B', book: 8,  title: 'Servos', about: 'Positions 0 to 1, with our gate values' },
+  { n: 16, part: 'B', book: 8,  title: 'Servos', about: 'Positions from 0 to 1: claws, arms and gates' },
   { n: 17, part: 'B', book: 9,  title: 'Sensors', about: 'Touch, distance, color, IMU' },
-  { n: 18, part: 'C', book: 12, title: 'State machines', about: 'enum + switch, using our autonomous' },
+  { n: 18, part: 'C', book: 12, title: 'State machines', about: 'enum + switch: how an autonomous works step by step' },
   { n: 19, part: 'C', book: 20, title: 'Mecanum drive math', about: 'How four wheels make the robot slide' },
-  { n: 20, part: 'C', book: 24, title: 'Control: making the flywheel steady', about: 'Open loop, bang-bang, P and PIDF' },
+  { n: 20, part: 'C', book: 24, title: 'Control: holding a motor at the right speed', about: 'Open loop, bang-bang, P and PIDF' },
   { n: 21, part: 'C', book: 23, title: 'The camera', about: 'AprilTags and the Limelight' },
-  { n: 22, part: 'C', book: null, title: 'Final project', about: 'Read a real part of our robot code and explain it' }
+  { n: 22, part: 'C', book: null, title: 'Final project', about: 'Read a real robot program and explain it' }
 ];
 
 export const lessonByN = (n) => LESSONS.find((l) => l.n === Number(n));

@@ -7,29 +7,30 @@ import StepTracer from '../components/StepTracer.jsx';
 function Read() {
   return (
     <div className="prose-lesson">
-      <p>A <b>variable</b> is a box with a name. It holds one value, and the value can change.</p>
-      <p>To make a box, write the <b>type</b>, the <b>name</b>, then <code>=</code> and the starting value:</p>
-      <CodeBlock code={`int pollen = 4;              // whole number
-double power = 0.75;         // number with a decimal point
-boolean hiveUp = false;      // true or false`} />
+      <p>A <b>variable</b> is a box with a name. It holds one value, and the value can change while the program runs.</p>
+      <p>To make a box (this is called <b>declaring</b> a variable), write the <b>type</b>, the <b>name</b>, then <code>=</code> and the starting value, and end with a semicolon <code>;</code></p>
+      <CodeBlock code={`int pieces = 3;            // whole number
+double power = 0.75;       // number with a decimal point
+boolean armUp = false;     // true or false`} />
       <ul>
-        <li><code>int</code>: whole numbers, like 4 pollen or 380 ticks.</li>
-        <li><code>double</code>: numbers with a decimal point, like motor power 0.75 or 2375.0 RPM.</li>
-        <li><code>boolean</code>: only <code>true</code> or <code>false</code>, like "is the hive up?"</li>
+        <li><code>int</code>: whole numbers, like 3 game pieces, a score of 25, or 500 encoder ticks.</li>
+        <li><code>double</code>: numbers with a decimal point, like motor power 0.75, a servo position 0.4, or 1500.0 RPM.</li>
+        <li><code>boolean</code>: only <code>true</code> or <code>false</code>, like "is the arm up?" or "is a button pressed?"</li>
       </ul>
-      <p>To <b>change</b> a box, use its name and <code>=</code>. Do not write the type again:</p>
+      <p>To <b>change</b> a box, use its name and <code>=</code>. Do not write the type again (that would try to make a second box with the same name):</p>
       <CodeBlock code={`power = 0.5;            // the box now holds 0.5
-pollen = pollen - 1;    // take the old value, subtract 1, put it back`} />
-      <p>The <code>=</code> sign means "put into", not "is equal to". <code>pollen = pollen - 1</code> reads: "take what is in pollen, subtract 1, and put the answer back in pollen."</p>
-      <Note>Names start with a small letter, have no spaces, and each new word starts with a capital: <code>targetRpm</code>, <code>hiveUp</code>. This style is called camelCase.</Note>
+pieces = pieces - 1;    // take the old value, subtract 1, put it back`} />
+      <p>The <code>=</code> sign means "put into", not "is equal to". <code>pieces = pieces - 1</code> reads: "take what is in pieces, subtract 1, and put the answer back in pieces."</p>
+      <p><b>Naming rules:</b> a name starts with a letter, has no spaces, and cannot be a Java word like <code>int</code> or <code>class</code>. By habit, it starts with a small letter and each new word starts with a capital: <code>targetRpm</code>, <code>armUp</code>. This style is called <b>camelCase</b>. Pick names that say what is inside the box.</p>
+      <Note>Why types? The robot needs to know what kind of value goes in a box. A motor power needs decimals; a count of game pieces never does.</Note>
     </div>
   );
 }
 
 // ---------- TRY part 1: sort values into the right box ----------
 const VALUES = [
-  { v: '4', t: 'int' }, { v: '0.75', t: 'double' }, { v: 'true', t: 'boolean' }, { v: '2375.0', t: 'double' },
-  { v: '-1', t: 'int' }, { v: 'false', t: 'boolean' }, { v: '380', t: 'int' }, { v: '0.5', t: 'double' }
+  { v: '4', t: 'int' }, { v: '0.75', t: 'double' }, { v: 'true', t: 'boolean' }, { v: '1500.0', t: 'double' },
+  { v: '-1', t: 'int' }, { v: 'false', t: 'boolean' }, { v: '500', t: 'int' }, { v: '0.5', t: 'double' }
 ];
 const TYPES = ['int', 'double', 'boolean'];
 
@@ -54,7 +55,7 @@ function Sorter({ onAllSorted }) {
       <div className="flex flex-wrap gap-2 mb-3">
         {VALUES.map((x, k) => placed[k] ? null : (
           <button key={k} onClick={() => setPick(k)}
-            className={`font-mono font-semibold px-3 min-h-11 rounded-lg border-2 ${pick === k ? 'border-pollen bg-pollen/20' : 'border-mist bg-paper'}`}>{x.v}</button>
+            className={`font-mono font-semibold px-3 min-h-11 rounded-lg border-2 ${pick === k ? 'border-gold bg-gold/20' : 'border-mist bg-paper'}`}>{x.v}</button>
         ))}
       </div>
       <div className="grid grid-cols-3 gap-2 mb-2">
@@ -75,19 +76,19 @@ function Sorter({ onAllSorted }) {
 }
 
 // ---------- TRY part 2: step through code and watch the boxes ----------
-const CODE = `int pollen = 4;
+const CODE = `int pieces = 3;
 double power = 0.0;
-boolean hiveUp = false;
+boolean armUp = false;
 power = 0.8;
-pollen = pollen - 1;
-hiveUp = true;`;
+pieces = pieces - 1;
+armUp = true;`;
 const STEPS = [
-  { line: 1, vars: { pollen: 4 }, say: 'A new int box called pollen, holding 4. The robot starts with 4 pollen.' },
-  { line: 2, vars: { pollen: 4, power: '0.0' }, say: 'A new double box called power, holding 0.0 (motor stopped).' },
-  { line: 3, vars: { pollen: 4, power: '0.0', hiveUp: false }, say: 'A boolean box called hiveUp, holding false.' },
-  { line: 4, vars: { pollen: 4, power: '0.8', hiveUp: false }, say: 'No type this time, so no new box. The old 0.0 is replaced by 0.8.' },
-  { line: 5, vars: { pollen: 3, power: '0.8', hiveUp: false }, say: 'Take 4, subtract 1, put 3 back in pollen. One pollen was shot!' },
-  { line: 6, vars: { pollen: 3, power: '0.8', hiveUp: true }, say: 'hiveUp changes from false to true. The camera saw the hive go up.' }
+  { line: 1, vars: { pieces: 3 }, say: 'A new int box called pieces, holding 3. The robot is carrying 3 game pieces.' },
+  { line: 2, vars: { pieces: 3, power: '0.0' }, say: 'A new double box called power, holding 0.0 (motor stopped).' },
+  { line: 3, vars: { pieces: 3, power: '0.0', armUp: false }, say: 'A boolean box called armUp, holding false.' },
+  { line: 4, vars: { pieces: 3, power: '0.8', armUp: false }, say: 'No type this time, so no new box. The old 0.0 is replaced by 0.8.' },
+  { line: 5, vars: { pieces: 2, power: '0.8', armUp: false }, say: 'Take 3, subtract 1, put 2 back in pieces. One game piece was scored!' },
+  { line: 6, vars: { pieces: 2, power: '0.8', armUp: true }, say: 'armUp changes from false to true. The arm is now up.' }
 ];
 
 function Try({ onDone }) {
@@ -109,16 +110,60 @@ function Try({ onDone }) {
 }
 
 const quiz = [
-  { q: 'Which type should hold the number of pollen in the robot?', options: ['int', 'double', 'boolean', 'true'], answer: 0,
-    why: 'You cannot have 2.5 pollen, so it is a whole number: int.' },
+  { q: 'Which type should hold the number of game pieces the robot is carrying?', options: ['int', 'double', 'boolean', 'true'], answer: 0,
+    why: 'You cannot carry 2.5 game pieces, so it is a whole number: int.' },
   { q: 'Which type should hold a motor power of 0.65?', options: ['int', 'double', 'boolean', 'class'], answer: 1,
     why: '0.65 has a decimal point, so it needs a double.' },
   { q: 'What is in count after these two lines?', code: 'int count = 2;\ncount = count + 3;', options: ['2', '3', '5', '23'], answer: 2,
     why: 'Take what is in count (2), add 3, and put 5 back in count.' },
-  { q: 'Which line is written correctly?', options: ['boolean hiveUp = "yes";', 'int power = 0.5;', 'boolean hiveUp = true;', 'double 2speed = 1.0;'], answer: 2,
+  { q: 'Which line is written correctly?', options: ['boolean armUp = "yes";', 'int power = 0.5;', 'boolean armUp = true;', 'double 2speed = 1.0;'], answer: 2,
     why: 'A boolean holds true or false. 0.5 cannot go in an int, "yes" is not a boolean, and names cannot start with a number.' },
   { q: 'What is in x at the end?', code: 'int x = 7;\nx = 10;', options: ['7', '10', '17', '7 and 10'], answer: 1,
     why: 'A box holds ONE value. Putting 10 in replaces the 7.' }
 ];
 
-export default { Read, Try, tryTitle: 'Sort the values, then watch the boxes', quiz };
+const keywords = [
+  ['variable', 'a named box that holds one value'],
+  ['type', 'what kind of value a box holds: int, double, boolean, ...'],
+  ['declare', 'make a new box: type, name, = , value'],
+  ['assign', 'put a new value in a box with ='],
+  ['int', 'whole numbers'],
+  ['double', 'numbers with a decimal point'],
+  ['boolean', 'true or false'],
+  ['camelCase', 'naming style: armUp, targetRpm']
+];
+const mistakes = [
+  'Putting a decimal in an int: int power = 0.5; does not build.',
+  'Writing the type again when changing a box: double power = 0.8; a second time makes Java complain the box already exists.',
+  'Reading = as "equals". It means "put into".',
+  'Forgetting the semicolon ; at the end of the line.'
+];
+const remember = [
+  'type name = value;  makes a box.',
+  'name = value;  changes what is in it.',
+  'A box holds ONE value. A new value replaces the old one.'
+];
+
+const practice = [
+  { kind: 'predict', prompt: 'What is in b at the end?', code: 'int a = 5;\nint b = a;\na = 9;',
+    hint: 'Line 2 copies what is in a at that moment.',
+    answer: 'b is 5. Line 2 copied the 5 into b. Changing a later does not change b.' },
+  { kind: 'predict', prompt: 'What is in speed at the end?', code: 'double speed = 0.5;\nspeed = speed + 0.25;\nspeed = speed * 2;',
+    hint: 'Go one line at a time, like the step-through activity.',
+    answer: '1.5. First 0.5, then 0.5 + 0.25 = 0.75, then 0.75 × 2 = 1.5.' },
+  { kind: 'write', prompt: 'Make three variables: the number of laps (starts at 0), an arm position of 0.35, and whether the claw is closed (yes).',
+    hint: 'Pick the type first: whole number, decimal, or true/false?',
+    answer: 'One good answer:', answerCode: 'int laps = 0;\ndouble armPosition = 0.35;\nboolean clawClosed = true;' },
+  { kind: 'fix', prompt: 'Each line has one mistake. Fix all three.', code: 'int power = 0.5;\nboolean ready = "true";\ndouble my speed = 1.0;',
+    hint: 'Check the type, the value, and the name.',
+    answer: '0.5 needs a double; true has no quotes for a boolean; names cannot have spaces.',
+    answerCode: 'double power = 0.5;\nboolean ready = true;\ndouble mySpeed = 1.0;' },
+  { kind: 'think', prompt: 'A robot counts game pieces with a variable. Should pieces be an int or a double? What could go wrong with the other choice?',
+    answer: 'int. You always have a whole number of pieces. A double could end up as 2.9999 after some math, and a check like "pieces == 3" might then fail.' }
+];
+const robot = [
+  'In your team\'s robot code, find three variables. For each one, say its type and what it stores.',
+  'Find a variable that changes while the robot runs. Where in the code does it change?'
+];
+
+export default { Read, Try, tryTitle: 'Sort the values, then watch the boxes', quiz, keywords, mistakes, remember, practice, robot };

@@ -39,7 +39,7 @@ export default function CodeBlock({ code, hot, dim = [], onLineTap, marked = [] 
         const tap = onLineTap ? () => onLineTap(n) : undefined;
         return (
           <div key={n} onClick={tap}
-            className={`flex pr-3 ${isHot ? 'bg-pollen/30' : ''} ${isMarked ? 'bg-blue/15' : ''} ${dim.includes(n) ? 'opacity-30' : ''} ${tap ? 'cursor-pointer hover:bg-field' : ''}`}>
+            className={`flex pr-3 ${isHot ? 'bg-gold/30' : ''} ${isMarked ? 'bg-blue/15' : ''} ${dim.includes(n) ? 'opacity-30' : ''} ${tap ? 'cursor-pointer hover:bg-field' : ''}`}>
             <span className="select-none w-9 shrink-0 text-right pr-3 text-mist">{n}</span>
             <code className="whitespace-pre">{paint(ln)}</code>
           </div>

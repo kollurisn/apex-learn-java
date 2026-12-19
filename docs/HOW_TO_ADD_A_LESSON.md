@@ -4,16 +4,34 @@ Every lesson is one file in `src/lessons/`, named with its number: `L08.jsx` for
 
 ## 1. Copy a lesson
 
-Copy `src/lessons/L07.jsx` to `src/lessons/L08.jsx`. A lesson file has four parts:
+Copy `src/lessons/L07.jsx` to `src/lessons/L08.jsx`. A lesson file has these parts:
 
 ```jsx
-function Read() { ... }          // step 1: the short reading page
+function Read() { ... }          // step 1: the reading page
+const keywords = [ ['word', 'meaning'], ... ];   // shown under the reading
+const mistakes = [ '...', ... ];                  // "Common mistakes" box
+const remember = [ '...', ... ];                  // "Remember" box (3 short points)
 function Try({ onDone }) { ... } // step 2: the activity. Call onDone() when the student finishes it.
-const quiz = [ ... ];            // step 3: exactly 5 questions
-export default { Read, Try, tryTitle: 'Name of the activity', quiz };
+const practice = [ ... ];        // step 3: 4 or 5 exercises (see below)
+const robot = [ '...', ... ];    // step 3: things to try on a real robot at a meeting
+const quiz = [ ... ];            // step 4: exactly 5 questions
+export default { Read, Try, tryTitle: 'Name of the activity', quiz, keywords, mistakes, remember, practice, robot };
 ```
 
-Step 4 (Ask) is the same for every lesson, so there is nothing to write for it.
+Step 5 (Ask) is the same for every lesson, so there is nothing to write for it.
+
+## Practice exercises
+
+```js
+{ kind: 'predict',            // 'predict', 'fix' (find the bug), 'write' (write code) or 'think'
+  prompt: 'What is in b at the end?',
+  code: 'int a = 5;\nint b = a;',   // optional
+  hint: 'One step at a time.',       // optional
+  answer: 'b is 5 because ...',
+  answerCode: '...' }                // optional: code shown with the answer
+```
+
+Mix the kinds. Every lesson should have at least one "write" and one "fix".
 
 ## 2. Write the quiz
 
@@ -56,5 +74,5 @@ before you push.
 ## Writing rules
 
 - Short sentences, middle-school words. Explain a new word the first time it is used.
-- Use our robot when it helps: our gate values, our flywheel, our autonomous.
-- Say "pollen" and "nectar", never other names for game pieces.
+- Keep lessons **generic**: they must work for any FTC team and any season. Use common robot parts (drive motors, arm, claw, intake) and say "game piece", never a piece or field element from one season's game.
+- Every lesson ends with something to try on a real robot at a meeting.

@@ -30,7 +30,7 @@ export default function Quiz({ questions, onFinish }) {
       <div className="text-center py-4 space-y-3">
         <div className="font-display font-bold text-5xl">{score} / {questions.length}</div>
         {passed
-          ? <Note tone="good">Great job! This lesson is now marked <b>done</b>. Anything still confusing? Write it in step 4.</Note>
+          ? <Note tone="good">Great job! This lesson is now marked <b>done</b>. Anything still confusing? Write it in step 5.</Note>
           : <Note tone="warn">You need {PASS} out of {questions.length} to finish. Read the "why" notes again, then try once more.</Note>}
         <Button variant="quiet" onClick={again}><RotateCcw className="w-4 h-4" /> Try the quiz again</Button>
       </div>

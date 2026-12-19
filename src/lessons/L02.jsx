@@ -31,7 +31,8 @@ function Read() {
         <li><code>telemetry.addData(...)</code> shows a line of text on the Driver Hub screen. It is how the robot talks back to us.</li>
       </ul>
       <p>The curly braces <code>{'{ }'}</code> show where each part starts and ends. Every <code>{'{'}</code> needs a matching <code>{'}'}</code>.</p>
-      <Note>Our real TeleOp works the same way: getting ready in init, then reading the gamepad and driving in loop, 50 times a second.</Note>
+      <p>The words <code>public</code>, <code>void</code> and <code>@Override</code> are part of how Java is written. You do not need to understand them yet; we will come back to them in the lessons on methods and classes.</p>
+      <Note>Every real TeleOp works the same way: get ready in init(), then read the gamepad and move the robot in loop(), about 50 times a second.</Note>
     </div>
   );
 }
@@ -99,4 +100,44 @@ const quiz = [
     why: 'init() runs at INIT. Motors that move must wait for START, so their code goes in loop(), not init(). Moving at INIT also breaks the game rules.' }
 ];
 
-export default { Read, Try, tryTitle: 'Press INIT, START and STOP', quiz };
+const keywords = [
+  ['init()', 'runs once when INIT is pressed; used to get ready'],
+  ['loop()', 'runs again and again after START, until STOP'],
+  ['telemetry', 'text the robot sends back to the Driver Hub screen'],
+  ['@TeleOp', 'puts the OpMode in the TeleOp list, with a name'],
+  ['{ }', 'curly braces: show where a block of code starts and ends']
+];
+const mistakes = [
+  'Putting code that moves the robot in init(). It runs before START, which is not allowed in a match.',
+  'Spelling the methods differently, like Loop() or Init(). Java cares about capital letters.',
+  'Forgetting a closing curly brace }. The code will not build.'
+];
+const remember = [
+  'INIT runs init() once. START begins loop(). STOP ends it.',
+  'loop() runs about 50 times every second.',
+  'telemetry.addData("Label", value) shows a line on the Driver Hub.'
+];
+
+const practice = [
+  { kind: 'predict', prompt: 'loop() runs about 50 times a second. If TeleOp lasts 2 minutes, about how many times does loop() run?',
+    hint: '2 minutes is 120 seconds.',
+    answer: 'About 50 × 120 = 6,000 times. That is why the robot can react so quickly to the gamepad.' },
+  { kind: 'write', prompt: 'Change the OpMode so INIT shows "Status : Waiting for START" and loop() shows "Driver : " with your name.',
+    hint: 'Only the text inside the quotes changes. Keep the label first, then the value.',
+    answer: 'Change the two telemetry lines:',
+    answerCode: '@Override\npublic void init() {\n    telemetry.addData("Status", "Waiting for START");\n}\n\n@Override\npublic void loop() {\n    telemetry.addData("Driver", "Maya");\n}' },
+  { kind: 'fix', prompt: 'This code will not build. Why?', code: '@Override\npublic void Loop() {\n    telemetry.addData("Hello", "World");\n}',
+    hint: 'Look very closely at the method name.',
+    answer: 'It says Loop() with a capital L. Java is case-sensitive, so Loop is a different name from loop. @Override says "this replaces a method from OpMode", but OpMode has no method called Loop, so the build stops. Change it to loop().' },
+  { kind: 'fix', prompt: 'This code will not build either. What is missing?', code: '@Override\npublic void init() {\n    telemetry.addData("Status", "Ready!");\n\n@Override\npublic void loop() {\n    telemetry.addData("Hello", "Apex");\n}',
+    hint: 'Count the { and the }.',
+    answer: 'init() has no closing brace. Add } after the telemetry line in init(). Every { needs its own }.' },
+  { kind: 'think', prompt: 'Why should code that spins a motor go in loop() and not in init()?',
+    answer: 'init() runs at INIT, before the match starts. Robots must not move before START. Also, init() runs only once, so the robot could not react to the gamepad later.' }
+];
+const robot = [
+  'With a teammate, type the Hello OpMode into Android Studio, deploy it, and run it from the Driver Hub.',
+  'Add a third telemetry line with your team number, deploy again, and check that it shows up.'
+];
+
+export default { Read, Try, tryTitle: 'Press INIT, START and STOP', quiz, keywords, mistakes, remember, practice, robot };

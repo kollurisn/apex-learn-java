@@ -45,7 +45,7 @@ export default function App() {
           <img src={import.meta.env.BASE_URL + 'apex-logo.png'} alt="" className="w-9 h-9 rounded-md bg-white object-contain" />
           <button onClick={() => go('')} className="text-left">
             <div className="font-display font-bold text-xl leading-none">Apex Learn Java</div>
-            <div className="text-xs text-white/60">Apex Warriors | Team 30451</div>
+            <div className="text-xs text-white/60">Java for FTC, from scratch</div>
           </button>
         </div>
       </header>

@@ -12,13 +12,13 @@ function Read() {
         <li><code>//</code> starts a comment. Everything after it on that line is skipped.</li>
         <li><code>/*</code> starts a comment that can cover many lines, and <code>*/</code> ends it.</li>
       </ul>
-      <CodeBlock code={`/* Gate settings for our shooter.
-   Measured on the robot on 12/10. */
-double gateHold = 0.38;     // gate closed
-double gatePollen = 0.26;   // open for pollen`} />
+      <CodeBlock code={`/* Claw settings.
+   Measured on the robot with the claw empty. */
+double clawOpen = 0.60;     // wide enough to pick up a game piece
+double clawClosed = 0.20;   // holds the game piece tight`} />
       <p><b>Good comments explain WHY</b>, not just what. "// wait 0.5 s so the robot stops shaking before it shoots" helps a teammate. "// set x" does not.</p>
-      <p>Comments have a second job: <b>turning a line off</b> without deleting it. Our team does this to hide OpModes from the Driver Hub list:</p>
-      <CodeBlock code={`//@Autonomous(name = "Auto - Away From Flower - Fast")`} />
+      <p>Comments have a second job: <b>turning a line off</b> without deleting it. For example, this hides an OpMode from the Driver Hub list:</p>
+      <CodeBlock code={`//@Autonomous(name = "Test Auto")`} />
       <Note>Put the <code>//</code> back to remove it, and the line works again. Nothing was lost.</Note>
     </div>
   );
@@ -83,4 +83,43 @@ const quiz = [
     why: '/* opens a multi-line comment and */ closes it.' }
 ];
 
-export default { Read, Try, tryTitle: 'Find the comments', quiz };
+const keywords = [
+  ['comment', 'a note for people; the robot skips it'],
+  ['//', 'starts a comment that lasts to the end of the line'],
+  ['/* ... */', 'a comment that can cover many lines'],
+  ['comment out', 'put // in front of a line to turn it off without deleting it']
+];
+const mistakes = [
+  'Opening a comment with /* and forgetting the closing */. Everything after it becomes a comment.',
+  'Writing comments that only repeat the code ("// set power to 0.5"). Explain WHY instead.',
+  'Forgetting that a commented-out line is OFF. If something "does nothing", check for a // in front of it.'
+];
+const remember = [
+  'The robot ignores comments; people read them.',
+  'Good comments explain WHY.',
+  '// in front of a line turns it off; remove it to turn the line back on.'
+];
+
+const practice = [
+  { kind: 'write', prompt: 'Add a helpful comment to each line, explaining why the number was chosen.',
+    code: 'double armUp = 0.80;\ndouble armDown = 0.10;\narm.setPosition(armDown);',
+    hint: 'Think about what the arm needs to do at each position.',
+    answer: 'One good answer:',
+    answerCode: 'double armUp = 0.80;     // high enough to clear the wall\ndouble armDown = 0.10;   // just touches the floor to pick up\narm.setPosition(armDown); // start low so the robot fits the size box' },
+  { kind: 'predict', prompt: 'Which lines does the robot actually run?',
+    code: 'telemetry.addData("A", "one");\n/* telemetry.addData("B", "two");\ntelemetry.addData("C", "three"); */\ntelemetry.addData("D", "four");',
+    answer: 'Only lines 1 and 4. Lines 2 and 3 are inside /* ... */, so the Driver Hub shows A and D only.' },
+  { kind: 'fix', prompt: 'After this change, almost the whole program stopped working and will not build. Why?',
+    code: '/* slow mode for testing\ndouble speed = 0.3;\nmotor.setPower(speed);',
+    hint: 'A /* comment needs something to end it.',
+    answer: 'The comment is never closed with */. Everything after /* becomes a comment, including the rest of the program. Add */ at the end of the first line: /* slow mode for testing */' },
+  { kind: 'think', prompt: 'Which comment helps a teammate more, and why?',
+    code: 'power = power * 0.5;  // multiply power by 0.5\npower = power * 0.5;  // half speed near the wall so we do not crash',
+    answer: 'The second one. Anyone can see the code multiplies by 0.5; the comment explains the reason, which is the part a teammate cannot guess.' }
+];
+const robot = [
+  'Open a real OpMode from your team\'s code. Find three comments. Does each one explain WHY, or only WHAT?',
+  'Find a line that is commented out. Ask a teammate why it was turned off.'
+];
+
+export default { Read, Try, tryTitle: 'Find the comments', quiz, keywords, mistakes, remember, practice, robot };

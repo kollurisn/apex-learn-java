@@ -15,7 +15,7 @@
   --color-brand: #B92219;
   --color-red: #D7263D;
   --color-blue: #1F5FD1;
-  --color-pollen: #F2B705;
+  --color-gold: #F2B705;
   --color-leaf: #2E8B57;
   --font-sans: "Barlow", system-ui, sans-serif;
   --font-display: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
@@ -31,7 +31,7 @@ body {
   font-size: 17px;
   -webkit-tap-highlight-color: transparent;
 }
-:focus-visible { outline: 3px solid var(--color-pollen); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .font-display { font-family: var(--font-display); }
 .prose-lesson p { margin: 0 0 0.75rem; line-height: 1.55; }

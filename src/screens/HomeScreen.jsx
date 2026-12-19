@@ -1,6 +1,6 @@
 // HOME: say hi, show progress, and list every lesson in order.
 import React, { useState } from 'react';
-import { CheckCircle2, Lock, ChevronRight, BookOpen, Hand, ListChecks, MessageCircleQuestion } from 'lucide-react';
+import { CheckCircle2, Lock, ChevronRight, BookOpen, Hand, PencilLine, ListChecks, MessageCircleQuestion } from 'lucide-react';
 import { Card, Button, Title } from '../components/ui.jsx';
 import { useProgress, setName } from '../lib/progress.js';
 import { LESSONS, PARTS } from '../lessons/index.js';
@@ -38,12 +38,12 @@ export default function HomeScreen() {
         {next
           ? <Button variant="go" className="w-full text-lg" onClick={() => go(`lesson/${next.n}`)}>{doneCount ? 'Continue' : 'Start'}: Lesson {next.n}, {next.title} <ChevronRight className="w-5 h-5" /></Button>
           : <p className="text-[15px]">You finished every lesson that is ready. More are coming soon!</p>}
-        <div className="grid grid-cols-4 gap-2 mt-4 text-center text-xs text-steel">
-          {[[BookOpen, 'Read'], [Hand, 'Try'], [ListChecks, 'Check'], [MessageCircleQuestion, 'Ask']].map(([Icon, t], k) => (
+        <div className="grid grid-cols-5 gap-1 mt-4 text-center text-xs text-steel">
+          {[[BookOpen, 'Read'], [Hand, 'Try'], [PencilLine, 'Practice'], [ListChecks, 'Check'], [MessageCircleQuestion, 'Ask']].map(([Icon, t], k) => (
             <div key={t}><Icon className="w-6 h-6 mx-auto text-ink mb-1" />{k + 1}. {t}</div>
           ))}
         </div>
-        <p className="text-sm text-steel mt-2 text-center">Every lesson takes about 15 minutes. Stuck? Write your question in step 4 and bring it to the next meeting.</p>
+        <p className="text-sm text-steel mt-2 text-center">Every lesson takes about 20 to 30 minutes. Stuck? Write your question in step 5 and bring it to your next meeting.</p>
       </Card>
 
       {PARTS.map((part) => (
@@ -66,7 +66,7 @@ export default function HomeScreen() {
                     </span>
                     {open
                       ? (s.best != null ? <span className="text-sm font-semibold text-steel shrink-0">{s.best}/5</span> : <ChevronRight className="w-5 h-5 text-steel shrink-0" />)
-                      : <span className="flex items-center gap-1 text-xs text-steel shrink-0"><Lock className="w-4 h-4" /> Soon</span>}
+                      : <span className="flex items-center gap-1 text-xs text-steel shrink-0"><Lock className="w-4 h-4" /> Coming soon</span>}
                   </button>
                 </li>
               );
