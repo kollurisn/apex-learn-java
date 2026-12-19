@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/latin-400.css";
+@import "@fontsource/barlow/latin-600.css";
+@import "@fontsource/barlow-semi-condensed/latin-600.css";
+@import "@fontsource/barlow-semi-condensed/latin-700.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+
+/* Same colors as the team app */
+@theme {
+  --color-ink: #1E2328;
+  --color-steel: #5B6670;
+  --color-mist: #C9CFD3;
+  --color-field: #EEF0EF;
+  --color-paper: #FFFFFF;
+  --color-brand: #B92219;
+  --color-red: #D7263D;
+  --color-blue: #1F5FD1;
+  --color-pollen: #F2B705;
+  --color-leaf: #2E8B57;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-display: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-field);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 3px solid var(--color-pollen); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.font-display { font-family: var(--font-display); }
+.prose-lesson p { margin: 0 0 0.75rem; line-height: 1.55; }
+.prose-lesson ul { margin: 0 0 0.75rem; padding-left: 1.2rem; list-style: disc; }
+.prose-lesson li { margin: 0.25rem 0; line-height: 1.5; }
+.prose-lesson :not(pre) > code { font-family: var(--font-mono); font-size: 0.88em; background: var(--color-field); padding: 0.05rem 0.3rem; border-radius: 4px; }
+.touch-none { touch-action: none; }

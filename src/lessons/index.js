@@ -1,0 +1,40 @@
+// ============================================================================
+// THE LESSON LIST. Every lesson is listed here, in order.
+// A lesson with "load" is ready; the others show as "coming soon".
+// To add a lesson: make src/lessons/L08.jsx (copy L07.jsx as a start),
+// then add  load: () => import('./L08.jsx')  to its line below.
+// "book" = the chapter in "Learn Java for FTC" (optional reading).
+// ============================================================================
+export const PARTS = [
+  { id: 'A', title: 'Part A: Java basics', sub: 'No robot needed' },
+  { id: 'B', title: 'Part B: Hardware', sub: 'Motors, servos, sensors' },
+  { id: 'C', title: 'Part C: Thinking like a robot', sub: 'How our real robot code works' }
+];
+
+export const LESSONS = [
+  { n: 1,  part: 'A', book: 1,  title: 'What is a program?', about: 'Exact instructions, the Control Hub, the Driver Hub, OpModes', load: () => import('./L01.jsx') },
+  { n: 2,  part: 'A', book: 1,  title: 'Your first OpMode', about: 'init(), loop() and telemetry', load: () => import('./L02.jsx') },
+  { n: 3,  part: 'A', book: 1,  title: 'Comments', about: 'Notes for people that the robot skips', load: () => import('./L03.jsx') },
+  { n: 4,  part: 'A', book: 2,  title: 'Variables', about: 'Named boxes: int, double, boolean', load: () => import('./L04.jsx') },
+  { n: 5,  part: 'A', book: 2,  title: 'Strings and telemetry', about: 'Words in code and on the Driver Hub screen' },
+  { n: 6,  part: 'A', book: 2,  title: 'Scope', about: 'Where a variable lives' },
+  { n: 7,  part: 'A', book: 3,  title: 'The gamepad', about: 'Sticks, buttons, and why "up" is negative', load: () => import('./L07.jsx') },
+  { n: 8,  part: 'A', book: 3,  title: 'Math in code', about: '+ - * /, the integer-division trap, +=' },
+  { n: 9,  part: 'A', book: 4,  title: 'Decisions', about: 'if, else, else if' },
+  { n: 10, part: 'A', book: 4,  title: 'Combining conditions', about: '&& (and), || (or), ! (not)' },
+  { n: 11, part: 'A', book: 4,  title: 'Loops', about: 'while and for' },
+  { n: 12, part: 'A', book: 5,  title: 'Methods', about: 'Give a job a name: parameters and return' },
+  { n: 13, part: 'A', book: 5,  title: 'Classes and objects', about: 'Build a mechanism class' },
+  { n: 14, part: 'B', book: 6,  title: 'The config file and hardwareMap', about: 'How code finds each motor and servo' },
+  { n: 15, part: 'B', book: 7,  title: 'Motors', about: 'Power, direction, encoders' },
+  { n: 16, part: 'B', book: 8,  title: 'Servos', about: 'Positions 0 to 1, with our gate values' },
+  { n: 17, part: 'B', book: 9,  title: 'Sensors', about: 'Touch, distance, color, IMU' },
+  { n: 18, part: 'C', book: 12, title: 'State machines', about: 'enum + switch, using our autonomous' },
+  { n: 19, part: 'C', book: 20, title: 'Mecanum drive math', about: 'How four wheels make the robot slide' },
+  { n: 20, part: 'C', book: 24, title: 'Control: making the flywheel steady', about: 'Open loop, bang-bang, P and PIDF' },
+  { n: 21, part: 'C', book: 23, title: 'The camera', about: 'AprilTags and the Limelight' },
+  { n: 22, part: 'C', book: null, title: 'Final project', about: 'Read a real part of our robot code and explain it' }
+];
+
+export const lessonByN = (n) => LESSONS.find((l) => l.n === Number(n));
+export const BOOK_URL = 'https://github.com/alan412/LearnJavaForFTC';
