@@ -37,7 +37,8 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,png,svg,woff,woff2,webmanifest}'],
+        globPatterns: ['**/*.{js,css,png,svg,woff,woff2,webmanifest,pdf}'],   // pdf = the Help guide (offline)
+        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         globIgnores: ['**/index.html'],
         navigateFallback: null,
         cleanupOutdatedCaches: true,

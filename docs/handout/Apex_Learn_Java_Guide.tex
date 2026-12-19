@@ -1,0 +1,468 @@
+% Apex Learn Java: how to use the app (student and mentor guide)
+% Build: latexmk -pdf Apex_Learn_Java_Guide.tex   (then copy the PDF to public/help/)
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+\definecolor{ink}{HTML}{1E2328}
+\definecolor{brand}{HTML}{B92219}
+\definecolor{gold}{HTML}{F2B705}
+\definecolor{leaf}{HTML}{2E8B57}
+\definecolor{steel}{HTML}{5B6670}
+\definecolor{field}{HTML}{EEF0EF}
+\definecolor{blue}{HTML}{1F5FD1}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=brand}
+\setbeamertemplate{itemize item}{\color{brand}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{steel}--}
+\setbeamertemplate{enumerate item}{\color{brand}\bfseries\insertenumlabel.}
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.2cm}\hspace*{-0.1cm}\insertframetitle\par
+  \vspace*{-0.15cm}{\color{brand}\rule{1.2cm}{2pt}}\vspace*{-0.1cm}}
+\setbeamertemplate{footline}{%
+  \ifnum\insertframenumber>1
+  \hbox to \paperwidth{\hspace*{0.5cm}{\color{steel}\scriptsize Apex Warriors (30451)}\hfill{\color{steel}\scriptsize Apex Learn Java guide \quad \insertframenumber}\hspace*{0.5cm}}\vspace*{0.25cm}
+  \fi}
+
+\newcommand{\shot}[2][0.7]{\fbox{\includegraphics[height=#1\textheight]{img/#2}}}
+\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}
+\newcommand{\tip}[1]{\begin{beamercolorbox}[wd=\linewidth,sep=6pt]{tipbox}#1\end{beamercolorbox}}
+\setbeamercolor{tipbox}{bg=gold!18,fg=ink}
+\newcommand{\key}[1]{{\color{brand}\textbf{#1}}}
+\newcommand{\appurl}{\texttt{kollurisn.github.io/apex-learn-java}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1 TITLE
+\begin{frame}[plain]
+\begin{columns}[c]
+\column{0.6\textwidth}
+{\color{brand}\rule{2cm}{3pt}}\\[0.3cm]
+{\Huge\bfseries Apex Learn Java}\\[0.2cm]
+{\Large How to use the app}\\[0.6cm]
+{\normalsize Short lessons that teach Java for FTC robots, from scratch.\\
+For new students on any team, in any season.}\\[0.8cm]
+{\small\color{steel} Suryanarayana Kolluri \,|\, Apex Warriors (30451)}\\[0.15cm]
+{\small\color{blue}\appurl}
+\column{0.35\textwidth}
+\centering\includegraphics[width=0.85\linewidth]{img/apex-logo.png}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 2 WHAT
+\begin{frame}{What is Apex Learn Java?}
+\begin{columns}[T]
+\column{0.6\textwidth}
+\begin{itemize}\setlength\itemsep{0.2em}
+\item A free app that teaches you to program FTC robots in \key{Java}, one short lesson at a time.
+\item You do \key{not} need to know any programming. Lesson 1 starts from zero.
+\item You study at \key{home}, on an iPad, phone or laptop. Each lesson takes about \key{20 to 30 minutes}.
+\item You bring your \key{questions} to the next team meeting, and try things on the real robot there.
+\item By the end you can read, change and write real robot code, and \key{explain it to judges}.
+\end{itemize}
+\vspace{0.3cm}
+\tip{\textbf{Programming is not magic.} It is giving a computer exact steps. If you can follow a recipe, you can learn this.}
+\column{0.35\textwidth}\centering
+\shot[0.72]{02_home.png}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 3 OPEN
+\begin{frame}{Open the app and keep it on your screen}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{1. Open the address in your browser}\\[0.1cm]
+{\color{blue}\appurl}\\[0.35cm]
+\textbf{2. Add it to your Home Screen} (works like a real app)
+\begin{itemize}
+\item \textbf{iPad / iPhone (Safari):} tap the Share button \(\rightarrow\) \emph{Add to Home Screen} \(\rightarrow\) \emph{Add}.
+\item \textbf{Android (Chrome):} tap the \(\vdots\) menu \(\rightarrow\) \emph{Add to Home screen} or \emph{Install app}.
+\item \textbf{Laptop (Chrome or Edge):} click the install icon in the address bar, or just bookmark it.
+\end{itemize}
+\column{0.45\textwidth}
+\textbf{3. Good to know}
+\begin{itemize}\setlength\itemsep{0.3em}
+\item After the first visit, the app \key{works without internet}.
+\item New lessons arrive by themselves the next time you open it with internet.
+\item Your progress is saved \key{on this device only}. Use the same iPad or laptop every time.
+\item No account and no password are needed.
+\end{itemize}
+\vspace{0.2cm}
+\tip{Clearing your browser history or website data erases your progress. Ask a grown-up before you clear it.}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 4 FIRST VISIT
+\begin{frame}{Your first visit}
+\begin{columns}[T]
+\column{0.28\textwidth}\centering
+\shot[0.68]{01_welcome.png}\\[0.1cm]{\scriptsize First: type your name}
+\column{0.28\textwidth}\centering
+\shot[0.68]{02_home.png}\\[0.1cm]{\scriptsize Then: your Home screen}
+\column{0.4\textwidth}
+\begin{enumerate}\setlength\itemsep{0.2em}
+\item Type your \key{first name or a nickname} and tap \emph{Save}. It stays on this device.
+\item Your \key{level} shows how far you have come.
+\item The big yellow \key{Start / Continue} button always opens the next lesson for you.
+\item The row \emph{Read, Try, Practice, Check, Explain} shows the 5 steps of every lesson.
+\item Scroll down for \key{My badges} and the full list of lessons.
+\item The bar at the bottom: \emph{Lessons}, \emph{My progress}, \emph{Help}, \emph{About}.
+\end{enumerate}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 5 MAP
+\begin{frame}{The lesson map: 22 lessons in 3 parts}
+\small
+\begin{columns}[T]
+\column{0.32\textwidth}
+\textbf{\color{brand}Part A: Java basics}\\{\scriptsize\color{steel}No robot needed}\\[0.1cm]
+1 What is a program?\\
+2 Your first OpMode\\
+3 Comments\\
+4 Variables\\
+5 Strings and telemetry\\
+6 Scope\\
+7 The gamepad\\
+8 Math in code\\
+9 Decisions (if / else)\\
+10 Combining conditions\\
+11 Loops\\
+12 Methods\\
+13 Classes and objects
+\column{0.3\textwidth}
+\textbf{\color{brand}Part B: Hardware}\\{\scriptsize\color{steel}Motors, servos, sensors}\\[0.1cm]
+14 Config file and hardwareMap\\
+15 Motors\\
+16 Servos\\
+17 Sensors\\[0.4cm]
+\textbf{\color{brand}Part C: Think like a robot}\\{\scriptsize\color{steel}How real robot code works}\\[0.1cm]
+18 State machines\\
+19 Mecanum drive math\\
+20 Control (PID)\\
+21 The camera\\
+22 Final project
+\column{0.33\textwidth}
+\begin{itemize}\setlength\itemsep{0.25em}
+\item Do the lessons \key{in order}. Each one uses what you learned before.
+\item Lessons marked \emph{Coming soon} are not written yet. They unlock by themselves when they are added.
+\item A check mark and a badge show that a lesson is \key{done}.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 6 FIVE STEPS
+\begin{frame}{Every lesson: a mission and 5 steps}
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ink,rounded corners=4pt,minimum width=2.15cm,minimum height=1.25cm,align=center,font=\small\bfseries,fill=white},
+  arr/.style={-{Stealth[length=2.5mm]},thick,color=steel}]
+\node[box,fill=ink,text=white] (m) {Mission};
+\node[box,right=0.35cm of m] (r) {1. Read};
+\node[box,right=0.35cm of r] (t) {2. Try};
+\node[box,right=0.35cm of t] (p) {3. Practice};
+\node[box,right=0.35cm of p] (c) {4. Check};
+\node[box,right=0.35cm of c,fill=gold!30] (e) {5. Explain};
+\foreach \a/\b in {m/r,r/t,t/p,p/c,c/e} \draw[arr] (\a) -- (\b);
+\node[below=0.15cm of m,font=\scriptsize,align=center,text width=2.2cm] {What you will be able to do};
+\node[below=0.15cm of r,font=\scriptsize,align=center,text width=2.2cm] {Short reading, key words, common mistakes};
+\node[below=0.15cm of t,font=\scriptsize,align=center,text width=2.2cm] {A hands-on activity on the screen};
+\node[below=0.15cm of p,font=\scriptsize,align=center,text width=2.2cm] {Exercises with hints and answers};
+\node[below=0.15cm of c,font=\scriptsize,align=center,text width=2.2cm] {5-question quiz; 4 of 5 finishes it};
+\node[below=0.15cm of e,font=\scriptsize,align=center,text width=2.2cm] {Explain it like a judge; save a question};
+\end{tikzpicture}\\[0.8cm]
+\begin{columns}[T]
+\column{0.45\textwidth}
+\begin{itemize}
+\item The steps are buttons at the top of every lesson. A check mark shows the steps you finished.
+\item You can go back to any step at any time.
+\end{itemize}
+\column{0.45\textwidth}
+\tip{\textbf{Best way to use it:} go through the steps in order, and do not skip \emph{Try} and \emph{Practice}. That is where the learning really happens.}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 7 READ
+\begin{frame}{The mission and step 1: Read}
+\begin{columns}[T]
+\column{0.27\textwidth}\centering
+\shot[0.68]{03_mission_read.png}
+\column{0.3\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{img/e_keywords.png}\\[0.1cm]
+\includegraphics[width=\linewidth,height=0.3\textheight,keepaspectratio]{img/e_mistakes.png}
+\column{0.38\textwidth}
+\begin{itemize}\setlength\itemsep{0.2em}
+\item The dark \key{Your mission} card tells you what you will be able to do, and which \key{badge} you will earn.
+\item Read slowly. Code is shown in boxes with line numbers.
+\item \key{Key words}: the new words of the lesson, with their meaning.
+\item \key{Common mistakes}: what most beginners get wrong. Read these twice!
+\item \key{Remember}: the 3 things to keep in your head.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 8 TRY
+\begin{frame}{Step 2: Try}
+\begin{columns}[T]
+\column{0.27\textwidth}\centering
+\shot[0.68]{05_try.png}\\[0.05cm]{\scriptsize Lesson 1: program a robot on a grid}
+\column{0.27\textwidth}\centering
+\shot[0.68]{12_try_gamepad.png}\\[0.05cm]{\scriptsize Lesson 7: drive with a gamepad}
+\column{0.4\textwidth}
+\begin{itemize}\setlength\itemsep{0.25em}
+\item Every lesson has a hands-on \key{activity}. You tap, drag and press buttons to see the idea work.
+\item Examples: give a robot exact steps, press INIT and START on a pretend Driver Hub, sort values into the right boxes, drag a joystick.
+\item Play with it! Try the wrong thing on purpose and watch what happens.
+\item When you finish the activity, a green note appears and step 2 gets a check mark.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 9 PRACTICE
+\begin{frame}{Step 3: Practice}
+\begin{columns}[T]
+\column{0.3\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{img/e_ex_hint.png}\\[0.05cm]{\scriptsize Stuck? Open the hint}
+\column{0.3\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{img/e_ex_answer.png}\\[0.05cm]{\scriptsize Then compare with the answer}
+\column{0.36\textwidth}
+\small
+\textbf{4 or 5 exercises of 4 kinds:}
+\begin{itemize}\setlength\itemsep{0.2em}
+\item \textbf{\color{blue}Predict}: what will the code do?
+\item \textbf{\color{red}Find the bug}: spot and fix the mistake.
+\item \textbf{\color{leaf}Write code}: write a few lines yourself.
+\item \textbf{Think}: explain why.
+\end{itemize}
+\vspace{0.2cm}
+\textbf{How to do it:}
+\begin{enumerate}
+\item Write your answer in the box (or on paper) \key{first}.
+\item Tap \emph{Hint} if you are stuck.
+\item Tap \emph{Show answer} and compare.
+\end{enumerate}
+{\color{steel}No score here: mistakes are how you learn.}
+
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 10 ONLINE + ROBOT
+\begin{frame}{Step 3 (continued): practice online and on a robot}
+\begin{columns}[T]
+\column{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{img/e_online.png}
+\column{0.3\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{img/e_robot.png}
+\column{0.33\textwidth}
+\small
+\textbf{Practice online} (needs internet)
+\begin{itemize}\setlength\itemsep{0.2em}
+\item Free websites, each with \key{one exact task}.
+\item \textbf{FTCSim}: a 3D FTC robot simulator.
+\item \textbf{CSAwesome}: a free Java book that runs code in the browser.
+\item \textbf{Codecademy Intro to Java}: a free beginner course.
+\item Some ask you to sign in with your email.
+\end{itemize}
+\vspace{0.15cm}
+\textbf{At the next meeting}\\
+Things to try on a \key{real robot}.
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 11 CHECK
+\begin{frame}{Step 4: Check (the quiz)}
+\begin{columns}[T]
+\column{0.27\textwidth}\centering
+\shot[0.68]{08_quiz.png}
+\column{0.27\textwidth}\centering
+\shot[0.68]{09_score.png}
+\column{0.4\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{0.25em}
+\item 5 questions. Tap the answer you think is right.
+\item After each answer you see \key{Correct} or \key{Not quite}, and a short \key{why}. Read the why, even when you are right!
+\item Get \key{4 out of 5} to finish the lesson and earn its badge.
+\item Not there yet? Read the \emph{why} notes again and tap \emph{Try the quiz again}. You can try as many times as you like; your best score is kept.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 12 EXPLAIN
+\begin{frame}{Step 5: Explain it like a judge}
+\begin{columns}[T]
+\column{0.27\textwidth}\centering
+\shot[0.68]{10_judge.png}
+\column{0.27\textwidth}\centering
+\shot[0.68]{11_ask.png}
+\column{0.4\textwidth}
+\small
+At competitions, \key{judges ask students to explain} their robot and their code. Practice it here:
+\begin{enumerate}\setlength\itemsep{0.25em}
+\item Read the judge question.
+\item \key{Say your answer out loud} in about 30 seconds, in your own words.
+\item Tap to see a \emph{strong answer} and compare. It does not need to match word for word.
+\item Tap \emph{I explained it out loud}.
+\end{enumerate}
+\vspace{0.15cm}
+\textbf{Still have a question?} Type it in the box and tap \emph{Save my question}. Your mentor sees it at the next meeting.
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 13 LEVELS
+\begin{frame}{Levels and badges}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\small
+\textbf{Levels} go up as you finish lessons:\\[0.15cm]
+\begin{tabular}{@{}lll@{}}
+\toprule
+Level & Name & Lessons done\\
+\midrule
+1 & Rookie & 0 to 2\\
+2 & Driver & 3 to 7\\
+3 & Builder & 8 to 13\\
+4 & Engineer & 14 to 21\\
+5 & Expert & all 22\\
+\bottomrule
+\end{tabular}\\[0.3cm]
+\textbf{Badges}
+\begin{itemize}\setlength\itemsep{0.2em}
+\item One for every lesson you finish (like \emph{Instruction Giver} and \emph{Gamepad Ace}).
+\item Special badges: \emph{Curious Mind} (first question), \emph{Perfect Score} (5 out of 5), \emph{Bug Hunter} (Practice in 3 lessons), \emph{Judge Ready} (explain 3 lessons out loud).
+\item Faded badges show how to earn them.
+\end{itemize}
+\column{0.3\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{img/e_badges.png}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 14 PROGRESS
+\begin{frame}{My progress}
+\begin{columns}[T]
+\column{0.27\textwidth}\centering
+\shot[0.68]{14_progress.png}
+\column{0.27\textwidth}\centering
+\shot[0.68]{16_myquestions.png}
+\column{0.4\textwidth}
+\small
+Tap \key{My progress} in the bottom bar to see:
+\begin{itemize}\setlength\itemsep{0.3em}
+\item Lessons done, your average best quiz score, and your open questions. The pencil changes your name.
+\item Your level and all your badges.
+\item The \key{QR code} to show your mentor (next page).
+\item \key{My questions}: tick a question when it has been answered at a meeting.
+\item \emph{Erase my progress} starts over on this device. It cannot be undone!
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 15 QR
+\begin{frame}{Show your mentor}
+\begin{columns}[T]
+\column{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{img/e_qr.png}
+\column{0.6\textwidth}
+\begin{enumerate}\setlength\itemsep{0.3em}
+\item At the meeting, open \key{My progress} on your iPad or laptop.
+\item Scroll to \key{Show my mentor}.
+\item Your mentor points their phone camera at the QR code and opens the link.
+\item Your mentor now sees your name, level, badges, finished lessons, quiz scores and \key{open questions}.
+\end{enumerate}
+\vspace{0.3cm}
+\tip{The QR code does not send anything over the internet by itself. Your progress only leaves your device when you choose to show it.}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 16 MENTORS
+\begin{frame}{For mentors: the mentor page and team board}
+\begin{columns}[T]
+\column{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.33\textheight,keepaspectratio]{img/e_student.png}\\[0.1cm]
+\includegraphics[width=\linewidth,height=0.34\textheight,keepaspectratio]{img/e_board.png}
+\column{0.6\textwidth}
+\begin{itemize}\setlength\itemsep{0.2em}
+\item Scan a student's QR code with your phone camera. The \key{Mentor view} opens with that student's progress and questions.
+\item Tap \emph{Save to my student list}. The student appears on your \key{Team progress board} (on your phone only).
+\item The board lists every student by name (not ranked): level, lessons done, average score and open questions.
+\item Scan a student again at each meeting to update their row.
+\item You can also open the mentor page from \emph{About} \(\rightarrow\) \emph{Open the mentor page}.
+\end{itemize}
+\vspace{0.2cm}
+\tip{\textbf{Meeting idea:} start with the open questions from the board, then try the lesson's \emph{At the next meeting} tasks on the robot.}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 17 PLAN
+\begin{frame}{A good study plan}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Each week}
+\begin{itemize}\setlength\itemsep{0.3em}
+\item Do \key{2 lessons} at home (about 20 to 30 minutes each).
+\item Do one lesson in one sitting, all 5 steps.
+\item Write down at least one question and bring it to the meeting.
+\item At the meeting: show your QR code, ask your questions, try the robot tasks.
+\end{itemize}
+\vspace{0.2cm}
+\textbf{Part A (lessons 1 to 13)} takes about 6 to 7 weeks at this pace. Then you are ready for motors, servos and sensors.
+\column{0.48\textwidth}
+\textbf{Tips that really help}
+\begin{itemize}\setlength\itemsep{0.3em}
+\item \key{Predict before you peek.} Guess first, then check.
+\item \key{Say it out loud.} If you can explain it to someone at home, you understand it.
+\item \key{Mistakes are normal.} Every programmer makes them every day. Finding bugs is part of the fun.
+\item \key{Go back.} It is fine to redo a lesson or a quiz.
+\item \key{Ask early.} A question saved today saves an hour of being stuck later.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 18 FAQ
+\begin{frame}{Help! Something is not working}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{0.34\textwidth}X@{}}
+\toprule
+\textbf{Problem} & \textbf{What to do}\\
+\midrule
+My progress is gone. & Progress is saved on one device and one browser. Use the same iPad or laptop and the same browser. Clearing website data erases it.\\
+I don't see the newest lessons. & Close the app completely and open it again with internet. New lessons load by themselves.\\
+A lesson says \emph{Coming soon}. & It is not written yet. It will unlock by itself when it is added.\\
+The quiz says I need 4 out of 5. & Read the \emph{why} notes, then tap \emph{Try the quiz again}. Your best score is kept.\\
+The mentor's camera can't read my QR code. & Turn your screen brightness up and hold the device still, about 20 to 30 cm from the camera.\\
+A Practice online website won't open. & Those websites need internet. Some ask you to sign in with your email first.\\
+Something else is broken. & Save a question in step 5 describing it, or tell your mentor at the next meeting.\\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% ---------------------------------------------------------------- 19 MORE
+\begin{frame}{Want to read more?}
+\begin{columns}[T]
+\column{0.6\textwidth}
+\begin{itemize}\setlength\itemsep{0.3em}
+\item The lessons follow the order of the free book \key{``Learn Java for FTC''} by Alan G. Smith. The book goes deeper and has more exercises:\\
+{\color{blue}\small\texttt{github.com/alan412/LearnJavaForFTC}}
+\item Each lesson's \emph{Read} step has a \emph{Go deeper} link to the matching chapter.
+\item The lessons, activities, quizzes and judge questions in this app are written by Apex Warriors.
+\item The \key{Help} tab in the app opens this guide at any time.
+\end{itemize}
+\vspace{0.25cm}
+{\large\bfseries Have fun, ask lots of questions, and see you at the next meeting!}
+\column{0.33\textwidth}\centering
+\includegraphics[width=0.75\linewidth]{img/apex-logo.png}\\[0.3cm]
+{\small\color{steel}Apex Learn Java}\\
+{\scriptsize\color{blue}\texttt{kollurisn.github.io/}\\\texttt{apex-learn-java}}
+\end{columns}
+\end{frame}
+
+\end{document}

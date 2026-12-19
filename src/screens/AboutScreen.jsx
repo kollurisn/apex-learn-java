@@ -12,12 +12,12 @@ export default function AboutScreen() {
         <Title>How to use this app</Title>
         <ol className="list-decimal pl-5 space-y-1 text-[15px]">
           <li>Do one lesson at a time, in order. Each one takes about 20 to 30 minutes.</li>
-          <li>Every lesson has 5 steps: <b>Read</b>, <b>Try</b> (an activity), <b>Practice</b> (exercises with hints and answers), <b>Check</b> (a 5-question quiz) and <b>Ask</b>.</li>
+          <li>Every lesson has 5 steps: <b>Read</b>, <b>Try</b> (an activity), <b>Practice</b> (exercises with hints and answers), <b>Check</b> (a 5-question quiz) and <b>Explain</b> (explain it like a judge, and save any question).</li>
           <li>Get 4 out of 5 on the quiz to finish a lesson. You can try as many times as you like.</li>
           <li>Stuck? Write your question in step 5. At your next meeting, open <b>My progress</b> and show your mentor the QR code.</li>
           <li>Each Practice step ends with ideas to try on a real robot at a meeting.</li>
         </ol>
-        <p className="text-sm text-steel mt-3">Your progress is saved only on this device. It works without internet after the first visit. Tip: add the app to your Home Screen.</p>
+        <p className="text-sm text-steel mt-3">More help, with pictures of every screen: the <b>Help</b> tab. Your progress is saved only on this device. It works without internet after the first visit. Tip: add the app to your Home Screen.</p>
       </Card>
       <Card>
         <Title>Want to read more?</Title>

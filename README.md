@@ -37,6 +37,11 @@ The order follows the free book "Learn Java for FTC" by Alan G. Smith
 (https://github.com/alan412/LearnJavaForFTC). The lessons, activities and quizzes are our own;
 each lesson links to the matching book chapter as optional reading.
 
+## Help
+
+The **Help** tab has a quick start, common questions, and a full illustrated guide (PDF, `public/help/`).
+Its source is in `docs/handout/`.
+
 ## For the team: how to change the app
 
 See `docs/HOW_TO_ADD_A_LESSON.md`.
