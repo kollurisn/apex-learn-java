@@ -30,7 +30,7 @@ Students move up 5 levels (Rookie, Driver, Builder, Engineer, Expert) as they fi
 
 ## Lessons
 
-22 lessons in 3 parts (Java basics, hardware, thinking like a robot). Ready now: 1, 2, 3, 4 and 7.
+22 lessons in 3 parts (Java basics, hardware, thinking like a robot). Ready now: all of Part A, Java basics (lessons 1 to 13).
 The full list is in `src/lessons/index.js`.
 
 The order follows the free book "Learn Java for FTC" by Alan G. Smith

@@ -39,3 +39,7 @@ body {
 .prose-lesson li { margin: 0.25rem 0; line-height: 1.5; }
 .prose-lesson :not(pre) > code { font-family: var(--font-mono); font-size: 0.88em; background: var(--color-field); padding: 0.05rem 0.3rem; border-radius: 4px; }
 .touch-none { touch-action: none; }
+/* Show code exactly as typed: no joined-up symbols (so == does not turn into one long sign) */
+pre, code, .font-mono { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+/* code inside a code box (pre) has no chip background */
+.prose-lesson pre code { background: none; padding: 0; border-radius: 0; font-size: inherit; }
