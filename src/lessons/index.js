@@ -26,15 +26,15 @@ export const LESSONS = [
   { n: 11, part: 'A', book: 4,  title: 'Loops', about: 'while and for', badge: { icon: '🔁', name: 'Loop Runner' }, load: () => import('./L11.jsx') },
   { n: 12, part: 'A', book: 5,  title: 'Methods', about: 'Give a job a name: parameters and return', badge: { icon: '🛠️', name: 'Method Maker' }, load: () => import('./L12.jsx') },
   { n: 13, part: 'A', book: 5,  title: 'Classes and objects', about: 'Build a mechanism class', badge: { icon: '🧱', name: 'Class Builder' }, load: () => import('./L13.jsx') },
-  { n: 14, part: 'B', book: 6,  title: 'The config file and hardwareMap', about: 'How code finds each motor and servo', badge: { icon: '🗺️', name: 'Hardware Mapper' } },
-  { n: 15, part: 'B', book: 7,  title: 'Motors', about: 'Power, direction, encoders', badge: { icon: '⚡', name: 'Motor Master' } },
-  { n: 16, part: 'B', book: 8,  title: 'Servos', about: 'Positions from 0 to 1: claws, arms and gates', badge: { icon: '🦾', name: 'Servo Pro' } },
-  { n: 17, part: 'B', book: 9,  title: 'Sensors', about: 'Touch, distance, color, IMU', badge: { icon: '📡', name: 'Sensor Scout' } },
-  { n: 18, part: 'C', book: 12, title: 'State machines', about: 'enum + switch: how an autonomous works step by step', badge: { icon: '🤖', name: 'Auto Architect' } },
-  { n: 19, part: 'C', book: 20, title: 'Mecanum drive math', about: 'How four wheels make the robot slide', badge: { icon: '🦀', name: 'Crab Driver' } },
-  { n: 20, part: 'C', book: 24, title: 'Control: holding a motor at the right speed', about: 'Open loop, bang-bang, P and PIDF', badge: { icon: '🎯', name: 'Control Champion' } },
-  { n: 21, part: 'C', book: 23, title: 'The camera', about: 'AprilTags and the Limelight', badge: { icon: '📷', name: 'Vision Spotter' } },
-  { n: 22, part: 'C', book: null, title: 'Final project', about: 'Read a real robot program and explain it', badge: { icon: '🏅', name: 'Code Explainer' } }
+  { n: 14, part: 'B', book: 6,  title: 'The config file and hardwareMap', about: 'How code finds each motor and servo', badge: { icon: '🗺️', name: 'Hardware Mapper' }, load: () => import('./L14.jsx') },
+  { n: 15, part: 'B', book: 7,  title: 'Motors', about: 'Power, direction, encoders', badge: { icon: '⚡', name: 'Motor Master' }, load: () => import('./L15.jsx') },
+  { n: 16, part: 'B', book: 8,  title: 'Servos', about: 'Positions from 0 to 1: claws, arms and gates', badge: { icon: '🦾', name: 'Servo Pro' }, load: () => import('./L16.jsx') },
+  { n: 17, part: 'B', book: 9,  title: 'Sensors', about: 'Touch, distance, color, IMU', badge: { icon: '📡', name: 'Sensor Scout' }, load: () => import('./L17.jsx') },
+  { n: 18, part: 'C', book: 12, title: 'State machines', about: 'enum + switch: how an autonomous works step by step', badge: { icon: '🤖', name: 'Auto Architect' }, load: () => import('./L18.jsx') },
+  { n: 19, part: 'C', book: 20, title: 'Mecanum drive math', about: 'How four wheels make the robot slide', badge: { icon: '🦀', name: 'Crab Driver' }, load: () => import('./L19.jsx') },
+  { n: 20, part: 'C', book: 24, title: 'Control: holding a motor at the right speed', about: 'Open loop, bang-bang, P and PIDF', badge: { icon: '🎯', name: 'Control Champion' }, load: () => import('./L20.jsx') },
+  { n: 21, part: 'C', book: 23, title: 'The camera', about: 'AprilTags: find, measure and aim', badge: { icon: '📷', name: 'Vision Spotter' }, load: () => import('./L21.jsx') },
+  { n: 22, part: 'C', book: null, title: 'Final project', about: 'Read a real robot program and explain it', badge: { icon: '🏅', name: 'Code Explainer' }, load: () => import('./L22.jsx') }
 ];
 
 export const lessonByN = (n) => LESSONS.find((l) => l.n === Number(n));
